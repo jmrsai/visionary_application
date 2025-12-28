@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:visionary/domain/entities/medication_entity.dart';
+import 'package:visionary_app/domain/entities/medication_entity.dart';
 
 class MedicationModel extends MedicationEntity {
   const MedicationModel({

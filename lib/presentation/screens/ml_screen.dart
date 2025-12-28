@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:visionary/core/services/ml_service.dart';
+import 'package:visionary_app/services/ml_service.dart';
 
 class MLScreen extends StatefulWidget {
   const MLScreen({super.key});
@@ -41,7 +41,7 @@ class _MLScreenState extends State<MLScreen> {
 
   Future<void> _runPrediction() async {
     if (_image != null) {
-      final prediction = await _mlService.predict(_image!);
+      final prediction = await _mlService.predictImage(_image!);
       setState(() {
         _prediction = prediction;
       });

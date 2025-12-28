@@ -1,6 +1,7 @@
+import 'dart:developer' as developer;
 import 'package:camera/camera.dart';
-import 'package:flutter/foundation.dart';
 import 'package:google_ml_kit/google_ml_kit.dart';
+import 'package:flutter/material.dart';
 
 class CameraService with ChangeNotifier {
   CameraController? _controller;
@@ -20,8 +21,8 @@ class CameraService with ChangeNotifier {
       await _controller!.initialize();
       _isCameraInitialized = true;
       notifyListeners();
-    } catch (e) {
-      print('Camera initialization error: $e');
+    } catch (e, s) {
+      developer.log('Camera initialization error', name: 'com.visionary.camera', error: e, stackTrace: s);
     }
   }
 
@@ -39,14 +40,11 @@ class CameraService with ChangeNotifier {
       try {
         final inputImage = InputImage.fromBytes(
           bytes: image.planes[0].bytes,
-          inputImageData: InputImageData(
+          metadata: InputImageMetadata(
             size: Size(image.width.toDouble(), image.height.toDouble()),
-            imageRotation: InputImageRotation.rotation0deg,
-            planeData: image.planes.map((plane) => InputImagePlaneMetadata(
-              bytesPerRow: plane.bytesPerRow,
-              height: plane.height,
-              width: plane.width,
-            )).toList(),
+            rotation: InputImageRotation.rotation0deg,
+            format: InputImageFormat.nv21,
+            bytesPerRow: image.planes[0].bytesPerRow
           ),
         );
 
@@ -60,15 +58,15 @@ class CameraService with ChangeNotifier {
             
             if (bothEyesClosed && 
                 (_lastBlinkTime == null || 
-                 DateTime.now().difference(_lastBlinkTime!) > Duration(milliseconds: 200))) {
+                 DateTime.now().difference(_lastBlinkTime!) > const Duration(milliseconds: 200))) {
               _blinkCount++;
               _lastBlinkTime = DateTime.now();
               notifyListeners();
             }
           }
         }
-      } catch (e) {
-        print('Face detection error: $e');
+      } catch (e, s) {
+        developer.log('Face detection error', name: 'com.visionary.camera', error: e, stackTrace: s);
       }
     });
   }

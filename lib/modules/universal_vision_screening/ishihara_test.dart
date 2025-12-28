@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'dart:math';
 
 class IshiharaTestScreen extends StatefulWidget {
+  const IshiharaTestScreen({super.key});
+
   @override
   _IshiharaTestScreenState createState() => _IshiharaTestScreenState();
 }
@@ -49,12 +50,12 @@ class _IshiharaTestScreenState extends State<IshiharaTestScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Test Complete'),
+        title: const Text('Test Complete'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('You correctly identified $correctAnswers out of ${plates.length} plates.'),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Text(resultText, textAlign: TextAlign.center),
           ],
         ),
@@ -64,7 +65,7 @@ class _IshiharaTestScreenState extends State<IshiharaTestScreen> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: Text('OK'),
+            child: const Text('OK'),
           ),
         ],
       ),
@@ -75,7 +76,7 @@ class _IshiharaTestScreenState extends State<IshiharaTestScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Ishihara Color Vision Test'),
+        title: const Text('Ishihara Color Vision Test'),
         backgroundColor: Colors.red.shade700,
       ),
       body: Padding(
@@ -83,23 +84,23 @@ class _IshiharaTestScreenState extends State<IshiharaTestScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Plate $currentPlate of ${plates.length}', style: TextStyle(fontSize: 20)),
-            SizedBox(height: 20),
+            Text('Plate $currentPlate of ${plates.length}', style: const TextStyle(fontSize: 20)),
+            const SizedBox(height: 20),
             Image.asset('assets/ishihara_plates/$currentPlate.jpg', height: 250),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             TextField(
               controller: _controller,
               keyboardType: TextInputType.number,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Enter the number you see',
                 border: OutlineInputBorder(),
               ),
               onSubmitted: (_) => _checkAnswer(),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _checkAnswer,
-              child: Text('Submit'),
+              child: const Text('Submit'),
             ),
           ],
         ),

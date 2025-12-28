@@ -1,4 +1,4 @@
-import 'package:visionary/domain/entities/reward_entity.dart';
+import 'package:visionary_app/domain/entities/reward_entity.dart';
 
 class RewardModel extends RewardEntity {
   RewardModel({

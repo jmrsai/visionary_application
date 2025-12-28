@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 class SvgAssets {
   // Module Icons
-  static final sportsIcon = 'assets/svg/sports_icon.svg';
-  static final visionIcon = 'assets/svg/vision_icon.svg';
-  static final digitalIcon = 'assets/svg/digital_icon.svg';
+  static const sportsIcon = 'assets/svg/sports_icon.svg';
+  static const visionIcon = 'assets/svg/vision_icon.svg';
+  static const digitalIcon = 'assets/svg/digital_icon.svg';
   
   // Symbol Icons for Tests
   static final leaSymbols = {
@@ -16,8 +16,8 @@ class SvgAssets {
   };
   
   // Game Elements
-  static final targetIcon = 'assets/svg/target.svg';
-  static final movingObject = 'assets/svg/moving_object.svg';
+  static const targetIcon = 'assets/svg/target.svg';
+  static const movingObject = 'assets/svg/moving_object.svg';
 }
 
 Widget buildSvgAsset(String path, {double? width, double? height, Color? color}) {

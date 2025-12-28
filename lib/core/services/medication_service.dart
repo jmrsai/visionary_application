@@ -4,8 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 
-import 'package:visionary/data/models/medication_model.dart';
-import 'package:visionary/domain/entities/medication_entity.dart';
+import 'package:visionary_app/data/models/medication_model.dart';
+import 'package:visionary_app/domain/entities/medication_entity.dart';
 
 class MedicationService {
   final FlutterLocalNotificationsPlugin _notifications = FlutterLocalNotificationsPlugin();

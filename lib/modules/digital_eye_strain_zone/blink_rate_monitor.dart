@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:visionary_app/services/camera_service.dart';
+import 'package:camera/camera.dart';
 
 class BlinkRateMonitorScreen extends StatefulWidget {
+  const BlinkRateMonitorScreen({super.key});
+
   @override
   _BlinkRateMonitorScreenState createState() => _BlinkRateMonitorScreenState();
 }
@@ -26,7 +29,7 @@ class _BlinkRateMonitorScreenState extends State<BlinkRateMonitorScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Blink Rate Monitor'),
+        title: const Text('Blink Rate Monitor'),
         backgroundColor: Colors.purple.shade700,
       ),
       body: Column(
@@ -41,19 +44,19 @@ class _BlinkRateMonitorScreenState extends State<BlinkRateMonitorScreen> {
             ),
           
           Padding(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             child: Column(
               children: [
                 Text(
                   'Blink Count: ${cameraService.blinkCount}',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Text(
                   'Monitoring: ${monitoringDuration.inSeconds}s',
-                  style: TextStyle(fontSize: 18),
+                  style: const TextStyle(fontSize: 18),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -64,21 +67,21 @@ class _BlinkRateMonitorScreenState extends State<BlinkRateMonitorScreen> {
                         startTime = DateTime.now();
                         _startTimer();
                       },
-                      child: Text('Start'),
+                      child: const Text('Start'),
                     ),
                     ElevatedButton(
                       onPressed: cameraService.isMonitoring ? () {
                         cameraService.stopBlinkMonitoring();
                         _calculateResults();
                       } : null,
-                      child: Text('Stop'),
+                      child: const Text('Stop'),
                     ),
                     ElevatedButton(
                       onPressed: () {
                         cameraService.resetBlinkCount();
                         monitoringDuration = Duration.zero;
                       },
-                      child: Text('Reset'),
+                      child: const Text('Reset'),
                     ),
                   ],
                 ),
@@ -91,7 +94,7 @@ class _BlinkRateMonitorScreenState extends State<BlinkRateMonitorScreen> {
   }
 
   void _startTimer() {
-    Future.delayed(Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 1), () {
       if (mounted && Provider.of<CameraService>(context, listen: false).isMonitoring) {
         setState(() {
           monitoringDuration = DateTime.now().difference(startTime);
@@ -110,14 +113,14 @@ class _BlinkRateMonitorScreenState extends State<BlinkRateMonitorScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Results'),
+        title: const Text('Results'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('Total Blinks: ${cameraService.blinkCount}'),
             Text('Duration: ${monitoringDuration.inSeconds} seconds'),
             Text('Blink Rate: ${blinkRate.toStringAsFixed(1)} blinks/minute'),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Text(
               blinkRate >= 15 ? 'Good blink rate! 👍' : 'Try to blink more often!',
               style: TextStyle(
@@ -130,7 +133,7 @@ class _BlinkRateMonitorScreenState extends State<BlinkRateMonitorScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('OK'),
+            child: const Text('OK'),
           ),
         ],
       ),

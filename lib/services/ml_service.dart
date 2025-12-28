@@ -1,3 +1,4 @@
+import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/services.dart';
@@ -11,8 +12,8 @@ class MLService {
   Future<void> loadModel() async {
     try {
       _interpreter = await Interpreter.fromAsset(_modelFile);
-    } on PlatformException catch (e) {
-      print('Failed to load model: $e');
+    } on PlatformException catch (e, s) {
+      developer.log('Failed to load model.', name: 'com.visionary.ml', error: e, stackTrace: s);
     }
   }
 
@@ -29,7 +30,7 @@ class MLService {
     final input = _imageToByteList(resizedImage);
 
     // Define the output tensor
-    var output = List.filled(1 * 5, 0).reshape([1, 5]); // Assuming 5 classes
+    var output = List.generate(1, (i) => List.filled(5, 0.0));
 
     // Run inference
     _interpreter.run(input, output);
@@ -41,14 +42,14 @@ class MLService {
   }
 
   Uint8List _imageToByteList(img.Image image) {
-    var buffer = Uint8List(224 * 224 * 3);
+    var buffer = Float32List(1 * 224 * 224 * 3);
     var bufferIndex = 0;
     for (var y = 0; y < image.height; y++) {
       for (var x = 0; x < image.width; x++) {
         var pixel = image.getPixel(x, y);
-        buffer[bufferIndex++] = img.getRed(pixel);
-        buffer[bufferIndex++] = img.getGreen(pixel);
-        buffer[bufferIndex++] = img.getBlue(pixel);
+        buffer[bufferIndex++] = img.getRed(pixel) / 255.0;
+        buffer[bufferIndex++] = img.getGreen(pixel) / 255.0;
+        buffer[bufferIndex++] = img.getBlue(pixel) / 255.0;
       }
     }
     return buffer.buffer.asUint8List();

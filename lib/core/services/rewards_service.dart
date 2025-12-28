@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:visionary/domain/entities/reward_entity.dart';
-import 'package:visionary/domain/entities/streak_entity.dart';
+import 'package:visionary_app/domain/entities/reward_entity.dart';
+import 'package:visionary_app/domain/entities/streak_entity.dart';
 
 class RewardsService {
   static const String _xpKey = 'user_xp';

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:visionary_app/providers/user_profile_provider.dart';
-import 'package:visionary_app/onboarding_screen.dart';
+import 'package:visionary_app/presentation/screens/onboarding_screen.dart';
 import 'package:visionary_app/services/camera_service.dart';
 import 'package:visionary_app/services/notification_service.dart';
+import 'package:visionary_app/providers/app_state.dart';
+import 'package:visionary_app/presentation/screens/main_navigation_screen.dart';
+import 'package:visionary_app/core/theme/app_theme.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,14 +25,20 @@ class VisionaryApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProfileProvider()),
         ChangeNotifierProvider(create: (_) => CameraService()),
+        ChangeNotifierProvider(create: (_) => AppState()),
       ],
-      child: MaterialApp(
-        title: 'Visionary',
-        theme: ThemeData(
-          primarySwatch: Colors.teal,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-        ),
-        home: OnboardingScreen(),
+      child: Consumer<AppState>(
+        builder: (context, appState, child) {
+          return MaterialApp(
+            title: 'Visionary',
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: ThemeMode.system, // Or ThemeMode.dark, ThemeMode.light
+            home: appState.showOnboarding
+                ? const OnboardingScreen()
+                : const MainNavigationScreen(),
+          );
+        },
       ),
     );
   }

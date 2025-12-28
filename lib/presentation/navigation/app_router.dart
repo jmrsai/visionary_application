@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:visionary/presentation/screens/home_screen.dart';
-import 'package:visionary/presentation/screens/eye_test_screen.dart';
-import 'package:visionary/presentation/screens/rewards_screen.dart';
-import 'package:visionary/presentation/screens/medication_screen.dart';
-import 'package:visionary/presentation/screens/ml_screen.dart';
-import 'package:visionary/presentation/screens/tumbling_e_test_screen.dart';
+import 'package:visionary_app/presentation/screens/home_screen.dart';
+import 'package:visionary_app/presentation/screens/eye_test_screen.dart';
+import 'package:visionary_app/presentation/screens/rewards_screen.dart';
+import 'package:visionary_app/presentation/screens/medication_screen.dart';
+import 'package:visionary_app/presentation/screens/ml_screen.dart';
+import 'package:visionary_app/presentation/screens/tumbling_e_test_screen.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(

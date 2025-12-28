@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:visionary_app/models/user_profile.dart';
 import 'package:visionary_app/utils/svg_assets.dart';
 
 class LeaSymbolsTestScreen extends StatefulWidget {
-  final UserProfile profile;
-  const LeaSymbolsTestScreen({required this.profile});
+  const LeaSymbolsTestScreen({super.key});
 
   @override
   _LeaSymbolsTestScreenState createState() => _LeaSymbolsTestScreenState();
@@ -53,7 +51,7 @@ class _LeaSymbolsTestScreenState extends State<LeaSymbolsTestScreen> {
       });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Try again! Look carefully.')),
+        const SnackBar(content: Text('Try again! Look carefully.')),
       );
     }
   }
@@ -62,7 +60,7 @@ class _LeaSymbolsTestScreenState extends State<LeaSymbolsTestScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Test Complete!'),
+        title: const Text('Test Complete!'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -76,7 +74,7 @@ class _LeaSymbolsTestScreenState extends State<LeaSymbolsTestScreen> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: Text('Done'),
+            child: const Text('Done'),
           ),
         ],
       ),
@@ -95,16 +93,16 @@ class _LeaSymbolsTestScreenState extends State<LeaSymbolsTestScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('LEA Symbols Test'),
+        title: const Text('LEA Symbols Test'),
         backgroundColor: Colors.blue.shade700,
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('Level $currentLevel/5', style: TextStyle(fontSize: 20)),
-          SizedBox(height: 20),
-          Text('What do you see?', style: TextStyle(fontSize: 18)),
-          SizedBox(height: 30),
+          Text('Level $currentLevel/5', style: const TextStyle(fontSize: 20)),
+          const SizedBox(height: 20),
+          const Text('What do you see?', style: TextStyle(fontSize: 18)),
+          const SizedBox(height: 30),
           
           if (currentSymbol != null)
             SvgPicture.asset(
@@ -113,7 +111,7 @@ class _LeaSymbolsTestScreenState extends State<LeaSymbolsTestScreen> {
               height: size,
             ),
           
-          SizedBox(height: 40),
+          const SizedBox(height: 40),
           Wrap(
             spacing: 20,
             children: options.map((symbol) => ElevatedButton(
@@ -122,8 +120,8 @@ class _LeaSymbolsTestScreenState extends State<LeaSymbolsTestScreen> {
             )).toList(),
           ),
           
-          SizedBox(height: 20),
-          Text('Score: $score', style: TextStyle(fontSize: 18)),
+          const SizedBox(height: 20),
+          Text('Score: $score', style: const TextStyle(fontSize: 18)),
         ],
       ),
     );

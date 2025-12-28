@@ -11,16 +11,16 @@ class RewardsScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            _buildHeader(),
+            _buildHeader(context),
             _buildStreaks(),
-            _buildBadges(),
+            _buildBadges(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -62,7 +62,7 @@ class RewardsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBadges() {
+  Widget _buildBadges(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
